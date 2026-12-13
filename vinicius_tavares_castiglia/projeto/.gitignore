@@ -1,0 +1,14 @@
+.superpowers/
+.env
+.venv/
+__pycache__/
+data/raw/
+.impeccable/
+data/
+/models/*
+!/models/servido/
+reports/*
+!reports/*.json
+!reports/experimentos/
+.DS_Store
+.streamlit/secrets.toml

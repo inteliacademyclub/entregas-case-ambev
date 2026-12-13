@@ -1,0 +1,5 @@
+# Artefato publicado: o servidor confere os SHA-256 de meta.json (e o de teste.json registrado no resumo) antes de
+# carregar o modelo. Os bytes precisam ser iguais em todo clone, sem conversao de fim de linha.
+artifacts/ocasiao_observada_v1/** -text
+# Faixas e categorias lidas no preparo e na inferencia: mesmo fim de linha em todo clone.
+configs/variaveis.json text eol=lf

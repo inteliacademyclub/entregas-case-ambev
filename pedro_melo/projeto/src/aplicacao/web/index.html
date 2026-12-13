@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocasiões · Pizza e guaraná</title>
+  <link rel="preload" href="/recursos/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#avaliar">Pular para o formulário</a>
+
+  <header class="topo">
+    <div class="moldura topo-interno">
+      <a id="identidade" class="identidade" href="#avaliar">
+        <span class="selo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28" focusable="false">
+            <path d="M35 15C38 6 48 3 56 6C53 14 44 18 35 15Z" fill="#3c8a45"/>
+            <path d="M32 13C45 13 54 23 54 36C54 48 44 58 32 58C20 58 10 48 10 36C10 23 19 13 32 13Z" fill="#cf2f24"/>
+            <path d="M22.6 31C22.6 24.4 26.8 20.8 32.6 20.8C38.6 20.8 42.4 25 42.4 31C42.4 39 38 44.4 32 44.4C26 44.4 22.6 39 22.6 31Z" fill="#f6f0e3" transform="rotate(-10 32 32)"/>
+            <circle cx="33.2" cy="29.4" r="6.6" fill="#22160f"/>
+            <circle cx="31" cy="27.2" r="1.8" fill="#ffffff" opacity="0.7"/>
+          </svg>
+        </span>
+        <span class="identidade-nome">Ocasiões</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <p id="anuncio" class="visualmente-oculto" role="status"></p>
+
+    <section id="avaliar" class="secao moldura" aria-labelledby="titulo-avaliar">
+      <div class="abertura">
+        <h1 id="titulo-avaliar">Quando pizza e guaraná aparecem juntos?</h1>
+        <p class="fonte-dos-dados">Compare a chance de consumo em diferentes ocasiões e decida onde testar uma oferta.</p>
+      </div>
+
+      <div class="painel">
+        <form id="formulario" class="formulario" novalidate aria-label="Ocasião">
+          <h2 class="titulo-painel">Configurar ocasião</h2>
+          <fieldset class="grupo">
+            <legend>Quando</legend>
+            <fieldset class="campo">
+              <legend class="rotulo">Dia da semana</legend>
+              <div id="dia_semana" class="chips chips-dias"></div>
+            </fieldset>
+            <fieldset class="campo">
+              <legend class="rotulo">Informar por</legend>
+              <div class="alternancia">
+                <label><input type="radio" name="momento" value="periodo" checked><span>Período do dia</span></label>
+                <label><input type="radio" name="momento" value="hora"><span>Hora exata</span></label>
+              </div>
+            </fieldset>
+            <fieldset id="campo-periodo" class="campo">
+              <legend class="rotulo">Período</legend>
+              <div id="periodo" class="chips"></div>
+            </fieldset>
+            <div id="campo-hora" class="campo" hidden>
+              <label class="rotulo" for="hora">Hora</label>
+              <select id="hora" name="hora"></select>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>Onde</legend>
+            <fieldset class="campo">
+              <legend class="rotulo">Região</legend>
+              <div id="grande_regiao" class="chips"></div>
+            </fieldset>
+            <fieldset class="campo">
+              <legend class="rotulo">Tipo de área</legend>
+              <div id="area" class="chips"></div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>Para quem</legend>
+            <div class="alternancia">
+              <label><input type="radio" name="publico" value="geral" checked><span>Público geral</span></label>
+              <label><input type="radio" name="publico" value="escolhido"><span>Escolher público</span></label>
+            </div>
+            <div id="campos-publico" class="campos-publico" hidden>
+              <div class="campo">
+                <label class="rotulo" for="faixa_etaria">Faixa etária</label>
+                <select id="faixa_etaria" name="faixa_etaria"></select>
+              </div>
+              <div class="campo">
+                <label class="rotulo" for="sexo">Sexo</label>
+                <select id="sexo" name="sexo"></select>
+              </div>
+              <div class="campo">
+                <label class="rotulo" for="escolaridade">Escolaridade</label>
+                <select id="escolaridade" name="escolaridade"></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="resumo-erros" class="caixa caixa-erro" tabindex="-1" hidden></div>
+          <button type="submit" id="avaliar-botao" class="botao" disabled>Avaliar ocasião</button>
+          <p id="aviso-botao" class="aviso-botao" hidden>A ocasião mudou: clique em Avaliar ocasião para atualizar o resultado.</p>
+        </form>
+
+        <section id="resultado" class="resultado" aria-labelledby="titulo-resultado" tabindex="-1">
+          <h2 id="titulo-resultado" class="titulo-painel">Resultado da ocasião</h2>
+          <div id="falha" class="caixa caixa-erro" role="alert" hidden></div>
+          <div id="estado-vazio" class="estado-vazio">
+            <div id="referencia-inicial" class="referencia-inicial" hidden>
+              <p class="referencia-titulo">Referência geral</p>
+              <p id="taxa-inicial" class="referencia-numero"></p>
+              <p>das refeições incluíram pizza e guaraná juntos.</p>
+              <p id="fonte-inicial" class="referencia-fonte"></p>
+            </div>
+            <p class="instrucao-inicial">Escolha uma ocasião e clique em <strong>Avaliar ocasião</strong> para compará-la com a referência.</p>
+          </div>
+
+          <div id="conteudo-resultado" hidden>
+            <p id="desatualizado" class="desatualizado" hidden>A ocasião mudou. Este resultado é da escolha anterior: clique em Avaliar ocasião para atualizar.</p>
+            <p id="cenario" class="cenario"></p>
+
+            <div class="placar">
+              <div class="placar-numero">
+                <p id="num-estimativa-rotulo" class="rotulo">Chance neste cenário</p>
+                <p id="num-estimativa" class="numero-grande"></p>
+                <p id="num-medida" class="medida"></p>
+                <p id="num-media" class="medida-media"></p>
+              </div>
+              <p id="faixa" class="etiqueta"><span id="faixa-simbolo" aria-hidden="true"></span> <span id="faixa-texto"></span></p>
+            </div>
+
+            <div id="comparacao" class="comparacao">
+              <p id="linha-medida" class="linha-medida"></p>
+              <div id="barras" class="barras" aria-hidden="true">
+                <div class="barra-linha">
+                  <span class="barra-nome">Este cenário</span>
+                  <span class="barra-trilho"><span id="barra-estimativa" class="barra barra-estimativa"></span><span id="barra-faixa" class="barra-faixa"></span></span>
+                  <span id="barra-estimativa-valor" class="barra-valor"></span>
+                </div>
+                <div class="barra-linha">
+                  <span class="barra-nome">Média</span>
+                  <span class="barra-trilho"><span id="barra-media" class="barra barra-media"></span></span>
+                  <span id="barra-media-valor" class="barra-valor"></span>
+                </div>
+                <div class="barra-escala"><span>0%</span><span id="escala-meio"></span><span id="escala-maximo"></span></div>
+                <p class="barra-legenda"><span class="chave-faixa"></span> faixa de 95% da estimativa · barra listrada: média de todas as refeições</p>
+              </div>
+              <p id="leitura" class="leitura"></p>
+            </div>
+
+            <div id="bloco-fatores" class="bloco">
+              <h3 id="titulo-fatores">O que mais pesou</h3>
+              <ul id="fatores" class="fatores" role="list"></ul>
+            </div>
+
+            <div id="cartao-acao" class="acao">
+              <h3 id="acao-rotulo" class="acao-rotulo">Ação que vale testar</h3>
+              <p id="categoria" class="acao-categoria"></p>
+              <p id="proximo-passo" class="acao-passo"></p>
+            </div>
+
+            <details class="detalhes">
+              <summary>Como o modelo calculou a estimativa</summary>
+              <p id="leitura-detalhe" hidden></p>
+              <h4>Por que esta ação</h4>
+              <p id="justificativa"></p>
+              <h4>Números deste cenário</h4>
+              <dl id="numeros" class="pares"></dl>
+              <h4>Evidência no treino</h4>
+              <dl id="suporte" class="pares"></dl>
+              <p id="sem-efeito" class="dica" hidden></p>
+              <p class="dica">Cada campo é comparado com a média dos seus valores no mesmo modelo. Só aparecem campos que ajudam o modelo em geral (medido na validação do modelo, em dados separados do ajuste) e que mudaram a estimativa deste cenário. É associação, não efeito.</p>
+              <h4>Limites</h4>
+              <ul id="avisos" class="avisos"></ul>
+              <h4>Modelo</h4>
+              <dl id="detalhes" class="pares"></dl>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="moldura">Projeto acadêmico do Inteli · não é um produto oficial da Ambev</p>
+  </footer>
+</body>
+</html>
